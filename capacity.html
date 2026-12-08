@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ag-Bag Capacity & Sizing Tool</title>
+<meta name="claude:search" content="Ag-Bag by RCI silage bag capacity and sizing calculator. Pick a bag size, crop and moisture to see estimated tons or bushels, work from tons or acres to bags, pallets and pad size, plan feed-out per day, or measure an older bagger's tunnel to find the bag diameter. A four-tab green and white web tool with tables and a measuring diagram, also called a bag capacity chart or bag size finder.">
+<style>
+:root{--green:#0a7a3b;--green-d:#075c2c;--green-l:#e8f4ec;--ink:#1c2420;--muted:#5b665f;--line:#d5ddd7;--bg:#f4f6f4;--card:#fff;--warn:#8a5a00;--warn-bg:#fff6df;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--bg);font-size:16px;line-height:1.45}
+h1,h2,h3{margin:0;line-height:1.2}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;margin:14px 0}
+label{display:block;font-weight:bold;font-size:14px;margin-bottom:5px}
+select,input[type=number]{width:100%;font:inherit;padding:11px 10px;border:1px solid #aab5ad;border-radius:8px;background:#fff;color:var(--ink);min-height:46px}
+select:focus,input:focus,button:focus-visible{outline:3px solid #7fc79a;outline-offset:1px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.note{font-size:14px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{body{background:#fff}.tabs,.noprint{display:none!important}.panel{display:block!important}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:#fff;border-bottom:4px solid var(--green)}
+header .wrap{display:flex;align-items:center;gap:16px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+header img{height:58px;width:auto}
+header h1{font-size:22px}
+header p{margin:2px 0 0;color:var(--muted);font-size:14px}
+</style>
+<header>
+  <div class="wrap">
+    <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCAD1AggDASIAAhEBAxEB/8QAHQABAAEEAwEAAAAAAAAAAAAAAAgEBQYHAQMJAv/EAGQQAAEDAgMCBgoKDQcICAcBAAIAAwQFBgEHEggiERMyUmKVFBcYQnKCkqKy0hUhMUFVVleUwtMJFiMzQ0dRU2Fxk+LjJDRGc4GFsyZERYORobHDJTU3VGOE0dQ2ZHR1o6W0wf/EABsBAQABBQEAAAAAAAAAAAAAAAADAQIEBQYH/8QANhEAAQMCAQgIBgIDAQAAAAAAAAECAwQRBQYSFiExUVORExQVQWFxodEiMlKBseEjQjND8MH/2gAMAwEAAhEDEQA/AJloiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIusiERxIi04Ye7igOxFqq/c+8rLLwNipXZElzQ/zSnfyp3VzcdG6JeEQrQ16bax44m1ZtmiP5uTVn/+U166AmZirXUZ0OAzjJnTI0RkeUbx4AI+MS86bm2hM57pdxaC5pMFg93BmlsDH/2EO/5yx4bIzMuh7CXKiVeY4X4eoPFveM7ioJamKJt3vRPMx5aqKJLvcieZ6B1/O3KiiY44T7/oeseUEeR2QWHitalg1a2tso4OOPYkyr1Tg/7tTiHh/a4goq0vIK75IiVQmUuHh3wk+Rl5o6fOWSU/Z3jYDqmXI54MeL9IiWqlyiw6H5pU+2v8Gulxuij+aTlrNvTttOy2xx7BtW4JHN442WvRIlYJ2241/mmXLhfpdq3B6LSxtjIOzg/nEirvl/WgA+grpGyVy/a92DMd8OV6ulYEmWGGt2OVfsYTsqaJuy6/Y+i226njyMvYQ+FVTx/5S6+7crXxAp/WJ+oqrDJ3LnD/AEDiX65TvrJ2nsufi6Pzp71lFpth25eSe5ZpTSbl9Pcpe7erXyf0/rE/UTu3q18n9P6xP1FV9p7Ln4uj84e9ZO09lz8XR+cPesmmuHbl5J7jSqk3L6e5Sd29Wvk/p/WJ+ondvVr5P6f1ifqKr7T+XXxeH5w/6ydp/Lr4vD84f9ZNN8P+heSe40qpNy+nuUndvVr5P6f1ifqJ3b1a+T+n9Yn6iq+0/l18Xh+cP+snafy6+Lw/OH/WTTfD/oXknuNKqTcvp7lJ3b1a+T+n9Yn6id29Wvk/p/WJ+oqvtP5dfF4fnD/rJ2n8uvi8Pzh/1k03w/6F5J7jSqk3L6e5Sd27Wvk/p/WJ+ondu1r5P6f1ifqKr7T+XXxeH5w/6ydp/Lr4vD84f9ZNNsO+heSe40qpNy+nuUndvVr5P6f1ifqJ3b1a+T+n9Yn6iqu09lz8XR+cPesue09lz8XR+cPesmmuHfQvJPcrpVSbl9PcpO7WrA/0Bp/WJ+oqmlbZ8t2a0NTshhuIRCLps1HEjEe+IRINJY/oXXVMrcuIFLkzZNvkMeKwbzuPZDvJEdXOWjMkLQbvnOqh0JuPwQnqhx0gB9sRjhvmPD4I6fGW7wrFYMTar4UVLbzaYZisWINV0bV1bz1CjvNvx2n2t4DETH9RKoTD3EW1NoEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBEWP3VctBtilPVWv1mLS4LXLekO6B8EecXRHeQF8Et33Fj123Vb1pUv2VuStQqVEH2uNkuiGrHmjhyiLoiosZv7X5lx1MyzgacOT7K1Bre8Jpn6R+StBRaTmJmpVzqtSm1KqvEWk5kw8eKa6Oot0R6OH+xRyyxQsz5XWQjmmjhTPe6yEjMx9sWmQcXYNiUXGpOckZ8/U0x4QtDvl4xCo9XdmJmrmpNKLOqNWqjR/5hBEgYEf6oN3xi1LZll5B0OBok3DMcqsjldjtammB8blF5q2xTKdApMXCLTIMaGzh+DZaEB81chiGWVLT/DAmevJDlq7Kqnh1Qpn+iEbrYyBuSoYA7WJsSmNF3mOPGu+SO75y2lbuS1j0tscZkR2qvj30h3QHkBp/wB5EtkLlcdW5V1tTsfmp4av2cpV5RVtT/eyeGr9lFTaPSqUHBTqZEh4c5lgQ9FVnuouVzs1VLMt3uupqJKqSR13HCIixCMIiIAiIgCIioAiIqgIiIAiIgCIiAIiK5iKqhNZrHaSuRulWRhSWXNMiqHox4OVxQe2XlFpw8pXj7HhZmP/AE9fsprm0yHjjh4Jvl/hYeUtCZ3Vx+7sx3IlOEpIMGMGIAb2vgLTu+EZF/uXodkzaUaxcs6JazQjrhRR7IMe/fLedLyyJe55P4f1GhYxdq61+561gdH1Wka1dq61M4REW8NyEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREARY5dtyUe1KHIrlw1NinU+OPCbzx8A+CPOLmiO8Sg9tA7StfvgZFvWaMmh0DViGLolplTR6WI8gOgPjF3qA35nrtMWzYpPUW28GLguAPax0H/JYpdMx5RdAfGIVD+r1LMnOS6+yahJl1d8eQGO5HigXNHkAPpdJZFlpkhNqnFVO5yODDLSYRxw+6vD9AfC3uipBW/RqVQ6aFOpMFiHGDvGh5Rc4i5RF0iXJ4xlTT0V44fjf6IcxiuUcNJ8EWt/oa3sbJSiUjipleMapM/MhqFgC9I/NH9C2pHZajsAww020yA6QAB0iI9ERX2i8zxDF6qufeZ9/wAHAVmJ1FY/PkdcIiLTGEERFQBERVAREQBERUAREVQERFQBERVAREVAEREAREVQfXRWHZv3P9qlizZgHomSB7Gi87WQ7xeKOovJWXqLW0ZdJV29MaZFPXDpvCyHB7es+/Lyva8VdXkthvXK1t/kbrU3eT+H9aq232JrUy/YesUrtzY+2WYGDkG3RGVwkPtFKLVgwPi8BH4gr0LWqNmTL8cucq6ZSpLXF1WX/Lalq93jzEdzxB0h4pLa69mPWAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAK31KfBgwzmVCZGhRw5T0h0QAfGLdWrdonNXtc0OJCo8HGq3bWnex6XAESLUW6OshHeLDUQiI98RaecsDtrZ2rF7SQubPO56nWam7vjS48nRGi6u81D6IaR6RIDadWz1yjph4hKzBoWJDyux3+P/wxJWh3aayPbw9u+mi8GBKx/wCUrlScgcnaW0Ix7ApDun35IFIx88iV6byryyZHS3l3ag/3Sx6qAxDuoMj/AI6j1dK+qTuoMj/jqPV0r6pZgWWuW+H9AbS6nY9VdLmXWXY/i9tLqdj1UBi7e07keeP/AMcNj+unyvql3s7R2SZ7o39D8eNIH0gV3kZe5d4jpLLu0C/udj1VaZmW+WRjjry2tIvBpTY+igLzSc6MqKmeARcwrd14+5g7OBrHz9KzODOhz4oSoMtiTHPkusmJgXjCtG1jJ7J6c2Qy8uKY3q9+I+7HIfIJYJWco6hZzcm4ckLqrNKqkQCkO0OW7xrU0B3iEO9MtPemJaucKAl4i0Ts+Z+0DNImqPJD2KucGuMdh4lwtyNI75Ml335dJb2GHO06lXZ85vdr3GDQKFA9mbyrO5TKcGBFp4S0iZiO9p1boj32kuTpJAbekSGIzBvvug02A6jMy0jh+slg9cznypozhNT7+t8Tw5QNTBeIfFDUtPUzZ9vHMIwrmd971Sa8e+NEpzogxH/Rq5HkD4xLY1E2d8nqPhgLFiwZJD7pzTdkEXllpQHxI2l8k2ceDG+WC8CDIx+guruoMj/jqPV0r6pZbHyoywjjpay7tQf7pYL6K+yy1y3w/oDaXU7HqoDD+6gyP+Oo9XSvqlaq/tSZPU6kPzKfX36tJANTURmE+BvF3o6jDAR/WSz9zLrLsfxe2l1Ox6qp3LBy9H8XlodTseqgPPnN3Ni6Mza+Uyty+KhAZdgwGy+4RR6POLnGW8XRHdWX5Tu5U2021Pq1djzqt7v81dJpkujubxdLyVMx6ybADk5d2d1Kx6qt0m1LHb5OXdl9SM+qsWspetRdGr1RPAxKyl6yzo1VUTwNH45uZdh/SMfm73qrIbWuygXLhIxoVR7Nwj4YYu/cjDTq1aeUI/kJbGhW5Yr00GpGX1khGETdfMaIxugIkRd70VAilXfXafcVQl29OdpjVQlE6UeNuDvERCOnmjq4FyVXkZS5jljeuf42t+DmKjJeDMc6N653js/BMpF005t9uDGakmZyAYDB0z5RnpHUReMu5eWVEfRyZpwDkzHBERQFpQV+tUyhU3Go1aYMaMJ4AR8WRbxcndFYoWbmXoub1xj83e9VWzPVnGsy7QtRrVrrVbaaIR/JqEP+apV9rHLofxfWp1Sx6q9IwPJamrKRs0yqirfZb2OzwjJyCqpUklVde4jH238ufjGPzd71U7b+XPxjH5u96qk/2scuPiDanU7Hqr6LLLLj4hWp1Ox6q2uhFBvfzT2NrojRb19PYjB24cufjGPzd/1U7cOXPxjH5u/6qk4WWuW+H9ArS6nY9VdTmXOXI/i/tLqdj1VdoNh+93NPYaJ0X1L6exGjtv5dfGMfm73qoOb+XWP9Ix+bveqpHuWBl6PJy9tHqdj1VRyLHsARIe13ZxD/APZWPVTQqg3rzT2GidJvX09jRkPMqwpRYC1c0Eccfzutr0hWS0+fBqUfsmBMjTWefHdEx81ZZWMs8rZuGIystrY04+72PH7HLyg0rALhyJoY4nMyvq1StavAJdjxH5BOxZBfm9Zbw6ulqHorEnyIpnN/het/Exp8kYs3+J638S9ItbZbZntVapfazdEcqXcbDmMcxPDSDrolpIegeoeTzuTzVVVapXXe94nYOXRCw6z/ANaVbHkRR5JYYF3vN3d4i3R5JEuXiyXq31XQK23j3W3nOMwCrfVdHay+lt5mdVrFLp2HDU6nDh/1z4h6SxqZmll/DLS9dEPH+rEz9EVsK0tluwacxhJupyqXXUC3nXpMg2myLogBavKIlnUHJbKqEPAxl7bZcHfOwQdL/aepdTBkRTtb/I9V8rIdLFkfA1v8r1+3/KR4xzfy4w/pGP8AZHe9VO2/l18Yx+bveqpODljlsGGkbBtPD+52PVXyWWuXQ/i/tPqdj1Vk6FUG9eaexPonR719PYjL23sufjGPzd71V9Dm9lzj/SNsf1x3fUUkXMu8ux/F/aHU7Hqqik5d5cH98y4s8v7nY9VV0Iod6809hojSb19PY0MzmfYj33u5og+GJj6Qq8U66bZqBiEOu0x8y5IYSg1eTqWx52WWV5iQnlta3iQBD0Vh9eyPyfqDZYY2k/SzL8NTp7oEPimRB5qikyGo3J8D19CJ+RtP/R6+hiGbt1jaNnyJIHpnSPuMMe+EyHePxR3vC0rWmxzl+5feZwXBUmOMpNAIZbuod12R+CDyh1l4HSVJtF5TVWxadT6xTrkmVy03XSjxsZP32A6Q6uKMeTvCPKHTq4OTydUodk47LpORESRb1WYdYja5FblODxRNStOp3jRx5IiOkR6IiS32C4NHhcKsat1Xav4N1hGFNw6JWXuq95vnBY3cN32vbYarhuOkUrDTw/yyYDRY+KRKO2N6ZoZ9VubDy0muWhY0V3Fh+vGJDIlF0O+6WkdOkeUQ6tKyu19lPK+nuFKuP2Wumce87IqEwwEy52kNPnES3JtjLKhtD5MQsccHb+ppY4fmQdd9ACVAW09keOPB9uw/2U6V9Ur9ByTymgYYCxl7bZcHvvQRdLyj1K5drLLYMNI2DaXU7HqoDD+6gyP+Oo9XSvqk7qDI/wCOo9XSvqllpZbZcj+L20+p2PVXS5l7l2P4vbQ6nY9VAYx3UGR/x1Hq6V9UndQZH/HUerpX1Svr1iZfBycvbO6lY9VUMiz7DDk5d2b1Kx6qAoO6gyP+Oo9XSvql891Dkh8df/10r6pcSresprk5d2T1Ix6q0HtoxrcpFo2ixSbZoNInVGVIkmdOgAwQtNCIDhiQjydR8PioCbUSQ3JjtvtFqB0BMeHDg3SVUoh7DF4X9e1z3JNua6KjVafToLQA1IPUAuunq1cnlaWi8pVN0Zh1KtRaLdtYrFUiUy4hqD1Fp8W5PYONEixSwESefESJ193h1YDq0jydKAlmi0lktddbxuGNalbk1SYzULfauCkvVQMBmsMYmLbseQQ4YCbgFiBCenUQlvIgN2oiIAiKjmSWocR6W+WlpgCdcx5oiOokBG2wI+GYu2TeN0TMONhWYwNNgAW8LT28GryhkF4wqTyjZsHRjnWVdd5Sx/lFfuB50secIjq9J01JPFAcEusl2EuskB0lvclU7wHgOogLT4Ki1t15mXDbUui2pbVXl0opsQps+RGe0OmGrQACY7wjumRafd3Vp3ZNvW9Hs8bepmFxViXFmvmEuM9KN1p1oWjItQljp3dOrhQE+ZCtcpXSQrXKQFnmrptv2rmhOatOAERmXNEWy1LumrF72qnsDl3ede1aThUKRxRc10x0B5xICBtqV52i5nU246Y6MbGLVAkNaS4BEeN5Pg6d3wVMfZehs5g5t3znRUx4/AZ50yia8NXEtCPKHpcVxQ7vOPnKBPfL022QqBjbuz9bLDjel6awVQd6XHkRj5mhAbgXBLlcEgOsl0l7a7iUDNq/Oq+Y+bFWtu2LnnUik0oxiiEF3iiN3QJGRGO9yiIeV7yAnM42fMPyVSPMPFyWT/2EvM+Lf2c84Nca872eAvfaqEjEfNJVY3dnd8br7+fSlGsrE2uI3TMb/Y9FJUaTvfcHfIJWSoAYatQEPhCoFheeebPtheF84+FMlEquJnTn1SCw/wAr64On/vccXfTAkbMzucEmYuxxLbMuq+wuVN71zDHTjHojzLR811/7kPnEoK5YU/2WzBo8LTqE5AcZ4OGPCXm4LML3z3zEu+xpdrXEdOkwphtYvvBBFl8tB6xHhDSPBqHmrr2X6eUrMvCViO7CiuvcP6SHQPprFxGfMpZH7kUxsQmzKV79yKSl5RakRF4HNrceNLrUIiKxGKUsYVQ4ns/tY2VTuVHpEVyc70S0mQ+dxSmR76inswRhrO0XfVxadTVNiBT2sfyaiHD/AJGP+1SqFe9YRB0FFEzwQ9jwqLoaONngfa6yXYuslszYHWSpXhLmrRe3Le1Ys7LGm/a9V5dLqc+qAAvRnSBzigbMj3h6WhRUsPO3N5u7KaEW8qxUnH5TTQwpjvZAP6jEdBCXO1cG7vID0SeVvle+rrPwwweMcPc1K1SvfQFnme4Ss5a+zWeK5fGhp8LUrxM9wlSUfAMa9GcdMQaYLjjMuSIgOoi81AQM2l5ANbQd4PwC4rEKseOGIe1iJjp1Y+Fq1KZexVagUTJOJW38NVTuN86hKdLlkOohaHV4OGrxyXn9eNVduG8qxXC1E7U578rpcJuEX0l6sZd0YbcsO36DiOkqfTI8Uh6QAIl/vTNBkZL5JfRL5JAfBLoLAseSJEu8t4l5t7QucN4XRmJWmIVx1KLRIcx2PBjRpJNNaALSJkIlvEXBq1F+VAeiUjAh5QkPhKhkKO+wdcV0XBalztV6rzqlChSo7UHGW6TpNEQmTg4EW9p5G6pESEBapis073CV5mKyzvfQGptqhxpnZ1rwv/h6pCaY4eeJEReaJKKOXNeubsKpWFQXyFq8DiwHg4cd4hdHRp8rSXRxxUg9uGp9h5bWlQcHP+sanIqBj+hoRaH0yWrNiygY3BtB0InA1M0sXag74gaQ88gQHoPYVtUyzLPpVr0doW4VPj4Mhu7xl3xl0iLURdIlki5XCA+SXUS7SWstpW9pWXuUVXuKnOA3Ux0R4RGOGI4OuuCOrgx93SOovFQGwiEseSJF4qpXmXS/BOeSvMgs3c3KxL4tm/bsfkO47rUec6Or9QAqvC5doEh1DWsxyw/rZiA9H5EaQX4B3yCVrnR3x1amHR8Ql56jc20HhjqGsZk/tZirQv3aGp2/7PX/AIYYfnhkGPnigJu1D2hLVu+Eoj7dtVF7M6j0FvHcpFEYBwea66ROl5pArTD2js8aNpCp1zGY1+aqdLaLztAl5y11mReVXv28J11VwY4zp5ATuEcSENxsQHgwIi07oigJn/Y7qJ2HlNWK0Y8DlSqxCOPObaARHziNXaRlzcdtT4sKn2dGvC3qdhPCkRxqoRHYTU3gJ6O6Do4i6A4juGJYEI96SzLZTo7lByBtGIQaTfg9mn+nF8yd9ExW1UBqDJ6wqvb04bhuQWm6g1S2KLTILUgpA0+A0WoQJ4hHjXSLSRFpEd0RFFt9EAREQBa62ja39r+RN41MS0H7FusAXNN37kPnGtiqO+3vUnW8nIVAjFqkVysx4ohh3wjqP0hBAZhslUT2D2erRjuBwHIh4zS/Tx5k6PmkK2xirXbdNao1v06kNfe4MVqK34IAI/RV0xQHBLqJdpLr75Aebu2zWyq20RW2hLU1TWI8IMfBbEy88yV+2AKL2bnPMq7g7lKo77olzTMhaw80jX3mPs6Z1XRftwXG3bUYmqlU5EpvhqcfkGZEPf8AN0rd2xtlPdGWkG45F309qHNqRx2mBCQD/wByDWRcgi74vNQG95CtcpXSQrXKQFnmrUO1jU8aTs8VZrA+DGs1SLBw52IhqfL0Ft6ao0bedV4m3bIt5st50pVRfw8YQD6aAivCiuzZrENgdTz7gtN4c4iLTgvXm3aa1R7fp9ID71CitR2/BABH6K8wNnCiFX89rOppBxgeyjUgx/KDX3UvNBeqWHuIAuCXK4JAdTmIgOsiERH2yLFeRl91gq9fFdrxERY1CoyJPDj03CL6S9RM7a39ruUN2VoS0uR6TIxaL/xCAhDziFeT3fICY1nZPZ3S7TpMq3sybaGkvw2nYY4Cf3oh1D+AV4xya2gceVmXa3kl9QttbMceTG2erMalcPG407jR4eYbhEHmkKz2QoXUsbluqJyQgdTxuW6onIjGWT2f2HKzStTzvqF8FlJnzhys1rSHyvqFI2V76s87e5Kj6pDuTkhTqsW5ORDPPVnMDL+pU6lXLc1DrLlQi4yg7FgtOiLerSOrW0PK04+Ss+s7Z7zhhsNVikXba1NenxQIwwaISES0npxEWdOoeisP2mQ+3Daup1pCXGhHOnUcdPS0kfnOkvQERbwwwEdI4Ye0OGCv6uxWZiIlvIv6GNW5iMS3kRT7Se0N8ots/si+pXyWSu0Lhysx7X/ZF9SpXue4qWVySWN2ZScJnJDH7NpeGnJCK7mT2fwcvNC1R/WJfUrFcyrVzpsax6ldtQzDt+XEp2LQmzEb1GRGYgIjqZEe+81SzqjTmIlpbc8lRy22p5UzJ2n0zSTb1XromWGO7qaYaL6RCruyqXhM5IV7NpeGnJDJfsf1Nf7WlduSUWuVWa0ZEZd+LYDveWZqS2K1Zsp0T2ByBtGIQaTfhdmn+nF8id9ExW08VnWzTM+U5XWS7F1kgNf5s5VWhmgFOC62ZzoU3jcWMGJWLQ8J6dWrg93kCrJYORGV9kVhqtUW3CcqbBamJUyQbxNFzhEt0S6WnUtruKlcQFFI9vUrfK99XMiHBwSNvjB74V1PPwOKMRZwbd07p4hrHAvB1byAxuQBvHoaAnDLkiI6iWl9p7MeBY9nVK1YM5l27K1GKK4yy5w+x8U+WR6eSZDuiP6dXhXbOih5/VCmvjZd+0p2KQliVPp8HCnyjw5oGRHqLwTFQqptBr9Xus6OUOSdbN8wdZkFpd40eXr199ytWpHORqXXYWucjEuuwqsmqN9sObVqUUh1NSqtHB3DocYJH5okvV7DTwKB2y9YZ0faegQX325LlFpjs6Tow3AMm9AjhztPHjvKd3OFWo9HoipsUox6PRHJsU7iXBLklwSuLyy3pVxoFoVmvGQiNOgPyi4egBF9FeRTzjjzuLrhERnjwkRe/ivU7P8Ao1w3JlDcNAteKMqqVGOMVponxaw0kY694t3kalB3uU87eHh+1iJ1pH9dASW2GKMVK2f485wNONXqciXw84R0tYf4RLdUhWPKa2n7Qysti25DYty4FNaCUAFqEXy3nfb77fIlfJCAtUxWSd7hK9zFauJ7Jlsx8Pwroh5RICIO3dU+yMzqNQWy3KRQ2AMea66RGXmkCzT7G5ROMr93XCWH83isQgx8MyMv8IVo7adrfs9n3d9Qwc14BUjigXRYEWh9BS5+x+UT2PyTkVUh36rVnnRLnAAi0PnCaAkkuFyuEB8koqfZGa32NYFt0AT0lPqTkksOcLDen0nRUqyUCvsidbxmZq0ahgXCFNpImX6DdcLEvNAEBg2zBQLyrl/yGsvrppdAr0eCZg7MDXraIhExDcMdXJ8XxlJj7R9q3D8cts/Nx/8AbqOuw0y+5tEUl1oseKjw5bsjwOIIfSIV6EPICP5WZtUD7udNr/Nh/wDbrrK0dqIeVnZao/6gf/bre0hWqX3yA0lVLc2lo9LmypWctpPx4sY5Dodhge4A6i3Sj/kWtMqMzMqrjoR0/OO3mq9cU2fojuxKEw0WDRCAgOtjQWrVq8pb4zyquNDyRvuqiegipnYIfrkGLXokoY7NFEKv57WfTsW9YDUgkOYdBj7qXoID07pUGLS6bGpsNrBiNFaBlhrD3AAB0iPk4K4ph7iIAiIgCIiAKM+0r/lFtI5QWWO8DMw6q+HOETEvRYNSYUZ7aEbl28q7M4dbFrUAY7Zc0yEB0/8A53fJQEmMPcTFExQHBLrJdhLFL6vO2LEogVi7Ks1TIJv4RxecAz1GQkQjpESLkiXkoDIXFSuLWndGZJmWkb/icJf/ACcj1Fs2QPB32pAUMhWuUrpIVrlIC0TvcJQv256r2ZniVLE9Q0WlRYXBh3paeNx/xVNmOzx9SjMFyTdHAvB1LzkzxrX2x5yXfVhLUD9WkYNY9AT0B5oigNsfY/KJ7IZ2SKqQ7lKpLzolzTMhaHzSNegyh/8AY3qPgFEuyvlhqxekx4QY/k0CRl6YqYCALglyuCQGgNvGtexWz/Mh4HpOrT48T9eAlxpf4S88I7bkh8Gmh1uGWkcPylivUPPXKylZtWtHoVUny4JRZXZTEiPgJaT0kO8JcodJLTFt7HcCjXRTKw7fL8tqDMalYxsaWI8aIGJaNXG7urTp5KAkdbtKbods0mht6dFOgsRB09ABH6K7JCrpGPCRFziVDIQFtle+qKGzx9VitadQk6OrweUq2V76sNxVX2Ate4Lh1afYukypY49IQLT5yA8/MxLuqL2dVwXnR5zsaTjWJEiHIaLeAdZCBD4ulXXtw51cGH+W1x/ti9VYNZ0RyoXPT4AjqKVIBnyiEVOUcNA8W3uiO6I9Fc7j2UHZeYiMzr377GgxrGuzXMRGXv4kUe3FnZ8ebj/bY/8Aonbizs+PNx/tsf8A0UrtRflJNRflJc3p43hev6NHpkvC9SKPbjzr+O1y/ti/9FYboue+b6m0yDdFaqtWcB3ioeEwsS0E7iIlp8LSPkqZnCX5SWB3JGKv57ZcW8OHGYNTOznQ6LZa/RYxW2wfKlcSqUhSK1++/wCjYYXlG6umSLo7X8SXtBpzNKocClMfeYUdqO34ICIj6KuS4H3MFyuwOrOF1l7W8XuLsVnrsR2fRp8Nh3sV+RGNpt7Rq4oiEhEtPfadWpAQarm1zmOzX5w01i3XKeMp3CPg7CIi4rWWnUWB83SpObNuZk3NPL924ajTGKfJizzhPCwRcU6QttnrDVvDy9One5K09T9ielNvCVQzAmus++EeliBY+MRl6KkhYNnUOxLWj29b0Y2ojJEfCZ63XTLlGePfESAubyt8r31cHlb5XvoCzzCLDeEtJDySFQ7244bFNznpVYg/cptSokWbJNvdLjhIw1+FpAPJUxJmBFujyi3VCDbbqoVLPuow2j1tUiHFp4l4LesvOMkBunYGwnXDcl7XpVS4ySYRYnG8HBqx3iP0AUvFHnYIo/sbkaNRIOA6rUpEjVzhDS0PoEpDcCtzc2yN2FrWo1LIckvkl9EvklcXHwSp3FhN9ZwZbWTWMaJc10sU2oi0LpMmw6ZCJcktwCFddk5uZcXrW/YS17oYqVQ4onuJCM+O4PKLUQCPfIDMHlQyFXPKhkIC1TFQRZLECU7U5P8AN4DDst3wQAiVfMWv88qqVByNvmpiejEqZ2CH65Bi16JIDzwqUp+o1KVUpOOp6Q6bzhc4iLUX/FeouzhRBoGRNnU0g4s/YtqQY/kN37qXnGvL2gwHKnWoFMa5cyQ3Hb8IyEfpL17hxmocRiGwOlphsWm8OaIjpwQFYuFyuEB8kvMPaxrfs5tB3dIHHU3HmYQh6PEALXpCS9PCUXb92R6Fc12VSuw7ynU0qjKdlusHBGQIGZERacdQ7uoiQGvPsdlFJ667ruMm/wCZwGoQkXOdPUXmtKZ7y13s+ZRQ8o6BU6VGrDlXdnShkHIOLxPAIhpENOoulj4y2I8gLfIVql98rrIVql98gNCbbdXGnZJQaUGPA7V62OofytMNkWPnEC1l9j4onsjnVJqrmG5S6S66JfkcMhaHzSNXLb9q2quWdbmLn8zpjs08B5z7un/g0s5+xuUTi7du24CH+cSmIQF/VgRl/iigJdoiIAiIgCIiAYqM+xx/07eua1+Ob41SvlHYPoARnp8kw8lb0vyVOg2TXZlLiyJc9mnPnFjxwxM3XdBaBER5REWlQyyvzhujZ/sWNbFw5UVBk5ct6SMmdJOIUgt0S0iTRckdA+6gJ4pioX93G78moddfwE7uN35NQ66/gICZ5KIH2SGt8XRbRt5s/v8AJkTTw/JoEQH0zVv7uN35NQ66/gLRu0TmxJzaumDWnaONIaiQhihGwk8d35GR6tI8rUPe96gMdyUo2NxZvWpRSHUEqrRxdw6AmJH5o4r1RkY6jIukvNjIZi77UuSDmZBy/q9epVLCQ4LrTRgxq4sgIydECHc1Yl4q3KW2zw8rLQOui+qQEtJCtcpRcLbVAuVlkHXZfVLrLbOjHysr2+uy+qQEkalUholJq1fPTopNMkTS1dBoiXmXbdPdr910ykiZYvVKa1H1dJ0xH6SkDmLtQ/bVZNZtmDYgUh2pxexilDVCd0NkQ6t3QOrUOrDle+sA2SKJ7PbQtpMEGpuPKxmn+jiAIx84RQEoNhbFihUm9LEfcwCq0i4HSdYLHf0aRa1eU0Xm85SdUJ9s+ZScu8zqRddk1OdSL5mtE7PKIeHFGwO6Lh4c4iHTp5JCG8POsFu7YWZcKMAVah0OqiI/fcWjjmfklp8kUuUvYnuuCUKWdt6ojhpfy7jH4FWIf+Uu/u4nfk1Drr+AhUmWS6XFDnu4HPk1Drr+AndvuY/i0b66L6lAS8eVHIUSy22eH8WgddF9UqKZtozD4exsuILeP5XaoZ+iAoCV8j290eUtCbZN+RLXy7lWWzIbKvXDoF1kS3o0QS1ER83WQ6RHm6uatNXZtW5nVhk2KQFGt0McNOuDF1P6fDdIvNEVqKFCuG7rgNwsKhV6jMc1m4ZE666XOIi9Ila5zWtu4sc9rW3cZTs70xypZoQHNGpuJqlOdHQO752lSy5JrBMn7Ebsykm7K4sqnLww48gx4RaAeSGBe/ziL1Vna8fytxJlXV/x7ESx5dlFiDKuqvHsTUERFx5oAsaySiezm1tVKkW8zQaLxTWPNM9AfTdWSjylp2xMzK7lFcd2XNOsOdPCuSg0yJDpRRaEScIR5BatWrzV6BkQxnWHvc7utzOtyRa3rCvcvd+Se+HuIoYd3E98moddfwE7uJ75NQ65/gL1I9GJnLrJQ17uJ75NQ65/gJ3cTnyah11/AQExnFSuKIPdvlj+LRvrrH6hdZbbWOP4tA66L6pAS1eVvle+osFtqAXu5ZB12X1StdW2yqq6GPsVl/SIzvvHLmuyB8kRBASZuu4KXZ1uTLtrbuDVMpocb7Zb0h3vGg5xEWlebF11qZclzVKvz3OGXUJTsp/TydRkRFp6KyTMXM+9syqg09cVVJ9pkv5PDZHio7HgAPfdItRdJcQstrmfpEWqBR5z8eQe4DTBazAeUXBwe0P5C99RyTxRWz3WIZJ44vndY9F8gKJ7AZJ2fSiHSYUlg3R/IZjrPzjJZ8oayNsmXSXSpj+VvYzkX7kTJ1YhINO7pIeIXX3cD3yah11/AUjfi1oTNdnEziXyShl3cT/yah11/AXPdxPfJqHXX8BAaP2ta37ObQd3SBPUEeZhCH9HEALRecJLa/2OqjE9dl1XCTftQ6c1EwIvyunqL/c0o0VqfJr1xTqm6BFJqMpyQQj7eo3DIvSJb+ydzDu3Z3tKZFuPKiq8FWn4GMucbkLAtLfAIYami1cG8X9qAnS8qGQooFts4FystA66L6pdZbabRcrLFvH++y+qQEnpi0Ftt1cadknBpQFpdq9bHUPOaYAiLziBYyW2XDPlZWt9dl9UtT7RGch5sewYDbw0OJSBe4tkZmMjWTpDqLVpHmIDB8u5GNNvCi3G+wZU+k1SHIlO4YahARdEt7wtJL1fiSGJcdqTHdB5l0RMDAtQmJbwlgXNUNNiDL6i3dlpfLVxQ+Pp9Vfjwfd4CHihJ3UBe8QkYFq6KrLyHO7ZzZaG3qx9tNij967Mh6xhe3yD0lqAekJaOiPJQEzlwoPwttm5Aww7NsekScffJiY61h52BKuHbhk/hMuGvFrBfVICaBLqJQ37uN35NQ66/gLju4HPk0b66x+pQEw3FSPKIuO24WP4tg66L6pdTm2wWOG5lo141aL6pASvkK1zyYjxZE6dJahU+KBOypLxaQaAeUWJKJda2y7mcwL2Ism34p48kpTrsjT6C07mPnDmBmHhxNx10ygiWoIMcBZjjj4A8rxtSA79om+mcws0qtcMESGnahiwBIdOPY7Q6QLo6vbLT0lN7YqoB0PIGiOPtaHqo69UCw6JnpDHxgACUStnzIKv5i1mLUqvFk020gMTfmujoKUP5tjVytXJ18kfC3V6KU+FGgQI8GGw2xFjALTDQYcAgA4aREf7EBXoiIAiIgCIiALWuaWTlj5k1CHNu2DLluwmiaZ4qYbQ4CRcJboktlIgNE9ydkt8A1DrN/1k7k7Jb4BqHWb/AKy3siA0T3J2S3wDUOs3/WTuTslvgGodZv8ArLeyIDCKLl5a9Jy2dy9gRH2rfdjPxzZwkHrxB0ixPf5W9rJYB3J2S3wDUOs3/WW9kQGie5OyW+Aah1m/6ydydkt8A1DrN/1lvZEBonuTslvgGodZv+srpbWUeVuUDtQvumQpUAoEB4n5Dsw3RBrTqPSJFyt1biUR/sguYLkOg0/LmnP6Xqhpm1PSXJYEvuQF4RiReIPOQEbKrUKxnJm7KqT+oZFVmbgcoY7A8kfBAMPN/SpPha9CGjRKK7S4cqLFaFprCQ0J6RHpc7vlq/ZitHsOjvXNMa+7TNTMXV3rQlvl4xbv9i3OvL8qsbelV0MLtTPz+jzrKPFHPqOjidqZ+TC5GU+XrpajtxkC/wDDkO4f8CVCWTWXpcmjOj4Mo/WWwkXLtx2vbsmXmpz7cVrW7JF5qa77SuXvwU/84NO0rl78FP8Azg1sVFd2/iHGXmpf2vWcReamuu0tl78FP/tjQcmcu8P9EPF/5k1sVcJ27iHGXmpTter4i81MIg5U5ew3NQW4yZf+I+6fpEstplMp1OZ4mnQI0NvmMtCA+aqpFBLiNVP/AJJVXzVSGWtnn+d6r5qERFqzFCIioArXdNu0q5ac1T6u067FB0XhAHcQ3tJD3vhErquFmwVMkD0fE6yoSQyPhdnsdZTXfaXy9+Cn/nBp2lcvfgp/5wa2Kiz+38Q4y81M3ter4i81NddpbL34Kf8A2xp2lsvfgp/9sa2Kidu4hxl5qU7Xq+IvNTXXaWy9+Cn/ANsadpbL34Kf/bGtionbuIcZeajter4i81NddpbL34Kf/bGvocmsu8C3qQZfrkH6y2GuE7dxDjLzUdr1fEXmpjNDsGy6I7g7TrehC6HJN0Se0/2nqWT6UXCxZa+ed13vVV8dZHLWTyuu91/MwiqZTWTVKhInzae+5JkOk86fZB7xEWolQz8o8uI8N2ZMhuxo7Q63XXJRiIDziJXy+79t6zo5eyMnj5hDwtQ2i1Ol4XMHpF5yjvdV43bmdX49Gp7Eh8X3dMWmxWyLAi8Hvy6Rf7l2mC0WK1llkkexm+6+h0+FU2I1Nlc9UZvuvoUmY0nLzjsY9m058ADHfluPGXG+ABckfC3vBWyNmzZxq9+kzclz4P0y19Qm0HIfnj0Oa30++73nDtvIDZcg0MotxZhtx6hUx32aThvx4+POdL8KXR5I9JSkxwEA06dIj7nAvRYIuhYjLqvmt1O7gi6JiMuq+es0zS9mLJ+m1SHNjUKZx8V8Hw11F0h1CWodQ6vb9xZjmpldaOZkens3ZDkyWoBmbANSja4CPSJcOn3eStRNZq3LBzvr/YNTpVSo8q7IFtNUiRMMpTGkNL77LQ7ojrIiIi5WjTu6VmWS2Z1yZh1Y4kmk0+JHpUd1uuPNa9yf2SbYMNai/NBrLh1csRU5KUfcnZLfANQ6zf8AWTuTslvgGodZv+st7IgNE9ydkt8A1DrN/wBZO5OyW+Aah1m/6y3siAxDLGw7dy7t7GgWvFciQSfOQQG+TpEZCIkWovBFZU4AmGIGIkJDwFhj3y7UQGuLiyTyorp4vVOwqITuPumyx2OReETWlYy/ssZJvY4l9qj7WPQqcj11u1EBoruTslvgCd1o/wCsuO5OyW+Ap/Wb/rLd8jEgYMg5WA46VjJVWp4j9/wH9QYKWKJ0uwillbHtNbdyfkt8A1DrN/1k7k/Jb4BqHWb/AKy25SaqDkfRKcEXQ74t3UvqpVuLDikbZtun3oCXup0T87MsU6dmbe5qWPsr5Kt44EVryXdPvHU5H0TWXWvk3lbbpi/R7FozL+HIdfY49wf1E7qIVV0Gs1iVVwjkbRNEWJubnIHorN9XtJLE6J2a4rFO2VLoBERHTgPBgvpEURKEREAREQBERAEREAREQBERAEREAREQFrq02LSKXLqk53BiJDYN99zHkgADqIvJwXmVXqhU8284Zs/eE6xN1MBjvcQyO6A+I1h5qlvt230Vt5YNWvDd0Trid4o9JbwxQ0k75RaA8EiWgtli2BxCXdckdWj+TRdXOLeMvJ4B8bFazFa5tFRvm702efca/FKrqtK+Tv7vM3nTIUanU+PAihwR47QstYdER0rvRF4VVVDppM9x49I90js5wREWKWhERAEREAREQBERAEREAREQBERAEREAREV6IqiwRY7dl72va7RFWKuw24P+bt/dXy8QeT42lacvbPyfKwONasEYbXudkyNJv+KPJHzl0WH5OVtc67Gat66kNxQ4NV1XyM1b12G8bluKi21C7MrVRYiNd7rLfPwR5ReKtHZiZ6SpQuw7TYOAzySlu6eNPwR5IecX6lj9lZZ5pZt1LCRChy5Md0vutUnkQMD45crwQ1KWGTWy9ZdncRU7jEblrQaSwKSHBFaLoNd94R6vBFehYVkrSUnxzfG/05HbYbk3T03xy/G70IxZOZEZgZqzgq0njqZRHz1u1SdgRE90mhx3nS6XJ6SnBlNlJZeWFK7Gtyn6ppt8EmoyNJyH/CLvR6I6RWwhAQHAQwERH2hwwXaurRLHSIli1PVGMzjwOEfitGXoiqNy4qY1987M8WA+Xogr5pXOnDmqNzXdylzXM70Xn+jW856ycHpEpmhyYlQdB0PZCFRHQlBxurWQOi1qEt7Vq5yorLqFoWVQ/YmhUy5HGnHzlPvSIEh1+Q+ZcJuumY6iMuctp6R6K40D+bFRK2b6k5EzZYU2sXn+jAXszIocmg3AXg04h9JUjua7Q8i2LgLwoen6S2XpHmr54lrmConMqHbH+hK2enTaz1NXOZtyB5NpVkvCb0//AOKiezjnDyLQmeOZD9Bbe4hnmD5K+OxWPzQ+SonUtU7/AGeiGQ2rpG7YfVTTT2cdUbH7naZD4b5+oqWPmndc+YEWHRI4uuFwDrI9PjFurdpsscHBob8ldeMVvFkmnAEgL3RxHhwVjKWoSRLyLbyQkdiNIjFzIUv4qqmNU25Z+LAdmR4xu6d8mSIR1dHVqV5brTRt6hYd183dWOSxh9mmMMMRaHd5XCJY9HoqvgtEZCIjqIl076eHNR1jlWzyucusuJy5Tu7qwwwx97BdJRSx3cBIv1CrezOnVDAQobTZMDjpKdI1Ytf6oR3nfC1CPSJVQ20D+GqrzpNQx5jh6GvIDSPlalhOqc3/ABoZzae/zrbw2qUs7GNHLS/JjNFzXXwH0iVvc4p4S4h5l7+qMT9FZbHoVGjDpjUyKzh0GBH6K65lAo8z+c0yI4XOJodWHglyhV7KyZvchG6jhdquphISZFPe42OZBj33S8JVVJ7PrlSEXagTejf5fAQ+AK+67SQpRA2D7rjR6sRwdPWQdHVyiHwlbKbFclT4zDZEHHu8VrHvd0iLzQWzz2Og6R2pd+01LUe2o6NNfobRZDQ2IYkRaR06i5WK7iVNBYGNDaYEtWDQCHD4KqSWldtN805REQBERAEREAREQBERAEREAREQBEWH5t3Q3ZOXFwXQ5p4afBN1rAu+d5LQ+MeIoCBu1pdjl655VGNDcJ2JSiwpUXAfb1YgW/j/AGukfkit52NQwt20adRQEdcdgeNxw990t4y8oiUT8tqpTIN/wq1cLr7kZh8pDpDhrIzw3h8/gxW/sc7rCEtJP1L5r+8uMyugqqtrIYGKqJrW285HKmKqqWshhYqptNmItZ9u2wfz9Q+a/vJ27rC/Pz/mv7y4DR7EOEvI4zsat4a8jZiLWfbusL8/P+a/vJ27rC/Pz/mv7yaPYhwl5Dsat4a8jZiLWfbusL8/P+a/vJ27rC/Pz/mv7yaPYhwl5Dsat4a8jZiLWfbusL8/P+a/vJ27rC/Pz/mv7yaPYhwl5Dsat4a8jZiLWfbusL8/P+a/vJ27rC/Pz/mv7yaPYhwl5Dsat4a8jZiLWfbusL8/P+a/vJ27rC/Pz/mv7yaPYhwl5Dsat4a8jZiLWfbusL8/P+a/vL4LPGxMOS5UT/VHH1lXR3EOGvIdi1v0LyNnotUSM+rODkQauf8Aq2h+mrTM2iKSOJdh29Lc5uuUIf8AAcVOzJTEH7I19PcyGZP17tjPwbtXKjnO2h625hj2Lb9OY/S4Ru/SwWMVLOe/5Z8WFTGIBd5GjgBeVp1LZwZFVb/nsn39jMiyUrZPmsn39iWRYiAE44WkB74t0Vjddv2z6TwjOuGBrw7yO5x2P+wNSjrT7WzkvrEcYVBumqtnyXnmXeK/aHpBbCtPZGzNqxYPVyTSqC2XKF1/sh0fFa3fOW6psiIm66h9/JDcwZHx/wC5/I7K/n/RmRMKJSZMs/cF18+KDyR4SLyhWtqvmfft1T8IER6SHHFpCJAaxEj6O7vl5SlbZex7l5SsW37kqNTuB4eU1q7FYLxQ3/PW77Ssi0rOi8Ra9uU+lBp4CKMwImfhHyi8Yl0VHgdBR62Ra966zfUmCUVNrYzX46yB2XezDmldptyqzDwtqCZasXqnj93x8Fkd/V4WlShyw2W8trPdbm1SI5c9RDe46eI8QJdFnDd8rUt9It2htrWKOMy1HYBlhtsGwHSAAOkcB/JgqxEQBERAEREARExQHzpXGlUDz0sORD1/60cFROTayH3uji5/5oR+io3SNaXtgc7dzQvWpNSxx6r3KH3u2hc/8+GH0VRPV67h5FqMH/emA/QULqtje5eSkzaSV27mnuVF8SpLDEUWHXWjMyLUGOktIj+8scGo1TgxE5UwgxHgx1ESuLlzXlhhuWTH8aqB6qtNQum6pDb1OmUCDC40CEnfZEXdHiiPK6KzaPEY1VI0Yqr5L7GFV4ZKl3veiJ5p/wCKVkPFVbodnYxaVqIQmOkMngLSRNAOog8YtIl0dStUN3UQtjvHzR87dVzjuDxrLv4Vg9YY98Jcn0dQra1DOnYrGmsp1SJ6K7/txmIgMeNgDeAgIDwCOA6RwURrOvTOq9KpJp9uXG7JejhxpgYx2tIatPfCpTt1nhb0usb2n3iULsn78nWBcdRqNPoo1U5THEk1i4Q6B16tW6JLJwajd0M1mIr0ta9vEjxCoRz2fGqJrvYzWv35njl5NhSbslNusyCIgZfGOYP6NOodTW8PKFbOzszXl2vZVBqVAaaGoV5oXmCkDrFhrQJkWnvi3xFaJzZzEquY0ylwanT4lCYimWnEyMuXpHWZEOrSOnvR5yvW0rHjRqVZ8WFM7NjxIDsYXgEtB6BaHdPkl4upZ7qFj3wumYiPW90TYtiBJ5GsekblVEtr3XKvjM+K5CwrRzzFniBe1G7FYHAC3h3dO7q1cnlLK9mK9qvcNy1Ci3CIvzYccno72Legg3xB0SEd3VyN7oktr2fQGyo1JmVCX2Xi3HaOO0IaWmNwdJCPfH0y1FzdKt9nSsrXbtmsWjhRhr2l3CT2Ixod0iY69RaedpWunxDrLHxLEiImyybPMzEpUiVj0fde/wDRrvZwv+7bozBrFPr9adnRGIRm00bQDpIXxHVuiPeqReHtclRP2Qf+1Wvf/QO//wBAKWXJ91YGLRMiqFaxLJZDKo3ufHdVO1ERa8zAiIgCIiAIiIAiIgCIiAIiIAsVzHtOmX7ZVTtWqOOhEqACJG2XAYEJCYFh4JCJLKkQEP8AHYep3D/2jS+qR+tTuHad8o0vqkfrVMBEBD/uHab8o0vqkfrU7h2m/KNL6pH61TARAQ/7h2m/KNL6pH61O4dpvyjS+qR+tUwEQEP+4dpvyjS+qR+tTuHab8o0vqkfrVMBEBD/ALh2m/KNL6pH61O4dpvyjS+qR+tUwEQEP+4dpvyjS+qR+tTuHab8o0vqkfrVMBEBD/uHab8o0vqkfrU7h2m/KNL6pH61TARAQ/7h2m/KNL6pH61drexHRcMeE7/qDmHQpwD9NS7RARVh7Fdj4cHZl23E7/ViwH0SWRU7Y9yjijhxxXBO/Lx88R4fIAVIhEBqKibOmTVKESYsOE+Y+/LddkavFMyFZ9Q7PtShjhhQ7Zo1L0+52JBaa9EVf0QDgREQBERAEREAREQBERAEREAwwVE/BF78PIb8B0hVb7y+Va5qO2hFVNhZXqCD3+kaoPgTDFUT9osH/patj4NTdw+ksoXHAonQsdtQvSVU2GFuWBDc5VauDrN1UbmWNOd5VbuDrM8Vn65VroWO7iRtRI3YprlzKajGPt1itl4Uz91XOh2NT6awLDkudNAeThIdEtPjCIliswwDDD3F8lhzVdFEkS57EsvgWTTyTtzHrdPEtU6iU6TFGM7CaxAC1N4CGnQXOEh3hLpK2PW7MwfcFiURR9X3PCQ6TpYeMQ6vOJZbw/lTH3Fksc5i56bSB7UczMXYYqVAnYFqZqbYDp3gxiift+MS0Xs65b3XR7rrD9w06pUiO9D0NOgYYay40S07urwlJjewLD2kLVh3yyIq6WKN7Prtf7ET6djnMXd/2sjxtOZdVisNUFy1KLLqkgOyBlOcfrc06Q0aiMudq5KuecWWtcvHLW141NaAa1SIrQlGeMQ1iTQiberk6tQj0d0lvT3FyXtkpmYnOxjET+l7fcsfSser1X+3/hFmm1HaPpFMj0SNRXyajtCy0ZxWDIREdI7+rSXjLIdnDLa7Leumo3ZdbGESRIYJoGzdE3TIzEzMtO6PJ84lITi/b9xfavlxZ6sexjETP22Qhjw9qPR6vVbbyN+zRY1221mLWahXqHJp8aRDMGnHSDSRceJad0i71SSXAL6x9xYFRUPqH5701mXDC2JmYh9IiKMmCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiA//2Q==" alt="Ag-Bag by RCI">
+    <div>
+      <h1>Bag Capacity &amp; Sizing Tool</h1>
+      <p>Estimate what a bag holds, how many bags you need, how it feeds out, or what size bag fits your machine.</p>
+    </div>
+  </div>
+</header>
+
+<style>
+.tabs{display:flex;gap:6px;margin-top:14px;overflow-x:auto}
+.tabs button{flex:1 0 auto;font:inherit;font-weight:bold;padding:12px 14px;border:1px solid var(--line);border-bottom:none;border-radius:10px 10px 0 0;background:#e6ebe7;color:var(--ink);cursor:pointer;min-height:48px}
+.tabs button[aria-selected=true]{background:var(--green);color:#fff;border-color:var(--green)}
+.panel{display:none}
+.panel.on{display:block}
+.panel>.card:first-child{margin-top:0;border-top-left-radius:0}
+.big{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin-top:4px}
+.stat{background:var(--green-l);border-radius:10px;padding:14px}
+.stat .k{font-size:13px;color:var(--muted);font-weight:bold}
+.stat .v{font-size:28px;font-weight:bold;color:var(--green-d);font-variant-numeric:tabular-nums}
+.stat .u{font-size:13px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-size:13px;color:var(--muted);background:#f7f9f7}
+.scroll{overflow-x:auto}
+tr.best td{background:var(--green-l);font-weight:bold}
+.alert{background:var(--warn-bg);color:var(--warn);border-radius:8px;padding:12px;font-size:15px}
+.result{font-size:20px;font-weight:bold;color:var(--green-d);margin:4px 0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ol{padding-left:20px;margin:8px 0}
+li{margin-bottom:6px}
+.ok{background:var(--green-l);color:var(--green-d);border-radius:8px;padding:12px;font-size:15px}
+</style>
+<main class="wrap"><main class="wrap">
+  <div class="tabs" role="tablist">
+    <button role="tab" data-tab="capacity" aria-selected="true">Ag-Bag Capacity</button>
+    <button role="tab" data-tab="plan" aria-selected="false">Ag-Bags Needed</button>
+    <button role="tab" data-tab="feed" aria-selected="false">Feed-Out</button>
+    <button role="tab" data-tab="tunnel" aria-selected="false">Tunnel Size</button>
+  </div>
+
+  <!-- CAPACITY -->
+  <section class="panel on" id="p-capacity">
+    <div class="card">
+      <h2 style="font-size:19px;margin-bottom:12px">What does a bag hold?</h2>
+      <div class="grid">
+        <div><label for="c-dia">Bag diameter</label><select id="c-dia"></select></div>
+        <div><label for="c-len">Bag length</label><select id="c-len"></select></div>
+        <div><label for="c-crop">Crop</label><select id="c-crop"></select></div>
+        <div id="c-mwrap"><label for="c-m">Moisture %</label><input id="c-m" type="number" inputmode="decimal" step="1"><div class="note" id="c-mnote"></div></div>
+        <div><label for="c-fill">Filled length, ft (optional)</label><input id="c-fill" type="number" inputmode="decimal" min="0" placeholder="for a partly filled or partly fed bag"><div class="note">Measure only the part with feed in it. Leave out the tied-off ends.</div></div>
+      </div>
+      <h3 id="c-title" style="font-size:16px;margin:18px 0 8px"></h3>
+      <div class="big" id="c-out"></div>
+      <p class="note" id="c-note" style="margin-bottom:0"></p>
+    </div>
+    <div class="card">
+      <h3 style="font-size:16px;margin-bottom:8px">Genuine Ag-Bag Capacity Chart</h3>
+      <div class="scroll"><table id="c-table"></table></div>
+    </div>
+  </section>
+
+  <!-- PLAN -->
+  <section class="panel" id="p-plan">
+    <div class="card">
+      <h2 style="font-size:19px;margin-bottom:12px">How many bags do I need?</h2>
+      <div class="grid">
+        <div><label for="n-crop">Crop</label><select id="n-crop"></select></div>
+        <div id="n-mwrap"><label for="n-m">Moisture %</label><input id="n-m" type="number" inputmode="decimal" step="1"><div class="note" id="n-mnote"></div></div>
+        <div><label for="n-unit">Units</label><select id="n-unit"></select></div>
+        <div><label for="n-mode">Start from</label><select id="n-mode"><option value="amt">Amount to store</option><option value="ac">Acres and yield</option></select></div>
+        <div id="n-amtwrap"><label for="n-amt" id="n-amtlab">Amount to store</label><input id="n-amt" type="number" inputmode="decimal" min="0" value="1500"></div>
+        <div id="n-acwrap" style="display:none"><label for="n-acres">Acres</label><input id="n-acres" type="number" inputmode="decimal" min="0" value="100"></div>
+        <div id="n-ywrap" style="display:none"><label for="n-yield" id="n-ylab">Yield per acre</label><input id="n-yield" type="number" inputmode="decimal" min="0" value="20"></div>
+        <div><label for="n-dia">My machine's bag diameter</label><select id="n-dia"></select></div>
+      </div>
+      <div id="n-out" style="margin-top:16px"></div>
+    </div>
+    <div class="card" id="pad-card">
+      <h2 style="font-size:19px;margin-bottom:6px">Pad layout</h2>
+      <p class="note" style="margin-top:0">Room needed with the bags laid side by side.</p>
+      <div class="grid">
+        <div><label for="p-size">Bag size</label><select id="p-size"></select></div>
+        <div><label for="p-bags">Number of bags</label><input id="p-bags" type="number" inputmode="numeric" min="1" step="1"></div>
+        <div><label for="p-gap">Space between bags, ft</label><input id="p-gap" type="number" inputmode="decimal" min="0" step="0.5" value="3"><div class="note">3 ft is typical. Change it if you like more room.</div></div>
+        <div><label for="p-end">Working room at each end, ft</label><input id="p-end" type="number" inputmode="decimal" min="0" value="30"></div>
+      </div>
+      <div class="big" id="p-out" style="margin-top:14px"></div>
+      <p class="note" style="margin-bottom:0">Filled bags settle wider than their nominal diameter. Leave room to work past both ends.</p>
+    </div>
+  </section>
+
+  <!-- FEED -->
+  <section class="panel" id="p-feed">
+    <div class="card">
+      <h2 style="font-size:19px;margin-bottom:6px">Feed-out planner</h2>
+      <p class="note" style="margin-top:0">How fast you will move down the bag, and how long a bag lasts.</p>
+      <div class="grid">
+        <div><label for="f-dia">Bag diameter</label><select id="f-dia"></select></div>
+        <div><label for="f-len">Bag length</label><select id="f-len"></select></div>
+        <div><label for="f-crop">Crop</label><select id="f-crop"></select></div>
+        <div id="f-mwrap"><label for="f-m">Moisture %</label><input id="f-m" type="number" inputmode="decimal" step="1"><div class="note" id="f-mnote"></div></div>
+        <div><label for="f-head">Head fed from this bag</label><input id="f-head" type="number" inputmode="numeric" min="0" value="200"></div>
+        <div><label for="f-lb">Pounds per head per day, as fed</label><input id="f-lb" type="number" inputmode="decimal" min="0" value="40"></div>
+      </div>
+      <div class="big" id="f-out" style="margin-top:14px"></div>
+      <div id="f-msg" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <!-- TUNNEL -->
+  <section class="panel" id="p-tunnel">
+    <div class="card">
+      <h2 style="font-size:19px;margin-bottom:6px">Find your bag size from the tunnel</h2>
+      <p class="note" style="margin-top:0">For older machines where the tunnel size isn't marked. Bag size is the bag's diameter, so the distance all the way around your tunnel tells you which bag fits.</p>
+      <div class="grid" style="align-items:center">
+        <svg viewBox="0 0 300 200" role="img" aria-label="Tunnel seen from the bag end. Measurement A goes over the top from bottom edge to bottom edge. Measurement B goes straight across the bottom." style="width:100%;max-width:320px">
+          <path d="M40 160 L40 95 Q40 30 150 30 Q260 30 260 95 L260 160 Z" fill="#e8f4ec" stroke="#5b665f" stroke-width="2"/>
+          <path d="M28 160 L28 93 Q28 18 150 18 Q272 18 272 93 L272 160" fill="none" stroke="#0a7a3b" stroke-width="4" stroke-dasharray="9 6"/>
+          <path d="M40 176 L260 176" stroke="#c05a00" stroke-width="4"/>
+          <path d="M40 168 V184 M260 168 V184" stroke="#c05a00" stroke-width="3"/>
+          <text x="150" y="60" text-anchor="middle" font-family="Arial" font-size="17" font-weight="bold" fill="#075c2c">A: over the top</text>
+          <text x="150" y="196" text-anchor="middle" font-family="Arial" font-size="17" font-weight="bold" fill="#c05a00">B: across the bottom</text>
+          <text x="150" y="115" text-anchor="middle" font-family="Arial" font-size="13" fill="#5b665f">tunnel, viewed from</text>
+          <text x="150" y="132" text-anchor="middle" font-family="Arial" font-size="13" fill="#5b665f">the bag end</text>
+        </svg>
+        <ol>
+          <li>Stand at the back of the tunnel, where the bag goes on.</li>
+          <li><b>A:</b> run a tape from the bottom of the bag pan on one side, up over the top, down to the bottom of the bag pan on the other side.</li>
+          <li><b>B:</b> measure straight across at the bottom of the bag pan, between the two points where A started and ended.</li>
+          <li>Measure the outside of the tunnel, where the bag rides. If you can't reach the bottom of the bag pan, measure to the ground instead and pick that choice below.</li>
+        </ol>
+      </div>
+      <div class="grid" style="margin-top:8px">
+        <div><label for="t-af">A — over the top</label>
+          <div class="pair"><input id="t-af" type="number" inputmode="decimal" min="0" placeholder="feet" aria-label="A feet"><input id="t-ai" type="number" inputmode="decimal" min="0" placeholder="inches" aria-label="A inches"></div></div>
+        <div><label for="t-bf">B — across the bottom</label>
+          <div class="pair"><input id="t-bf" type="number" inputmode="decimal" min="0" placeholder="feet" aria-label="B feet"><input id="t-bi" type="number" inputmode="decimal" min="0" placeholder="inches" aria-label="B inches"></div></div>
+      </div>
+      <div style="margin-top:14px;max-width:420px"><label for="t-ref">Where did you measure to?</label>
+        <select id="t-ref"><option value="3">Bottom of the bag pan</option><option value="3.14">The ground</option></select></div>
+      <div id="t-out" style="margin-top:16px"></div>
+    </div>
+  </section>
+
+  <div class="card note">
+    <b>Estimates only.</b> These numbers are a guide to total capacity. Exact tons or bushels depend on length of cut, moisture, variety and pack density. The best way to measure total capacity is weighing each load before storing forage or grain. Your Ag-Bag dealer can help confirm the right bag for your machine.
+  </div>
+</main>
+
+<script>
+// Genuine Ag-Bag Capacity Chart: [dia ft, length ft, bags/pallet, alfalfa, earlage, shelled corn, bushels]
+var ROWS=[
+[6,100,20,[52,60],[48,52],[50,55],null],
+[6,150,12,[85,98],[78,85],[90,95],null],
+[6,200,10,[117,135],[108,117],[115,125],null],
+[8,100,10,[80,90],[70,80],[80,90],3000],
+[8,150,10,[120,140],[120,130],[130,140],3825],
+[8,200,8,[170,190],[164,180],[180,200],5294],
+[9,135,10,[140,160],[134,150],[150,150],4411],
+[9,150,10,[160,180],[162,162],[175,175],6125],
+[9,200,8,[200,225],[205,205],[230,230],6765],
+[10,150,8,[200,220],[180,180],[202,202],5940],
+[10,200,6,[270,300],[247,247],[278,278],8175],
+[10,250,6,[340,360],[324,324],[350,350],12250],
+[10,300,6,[420,490],[400,400],[420,420],14320],
+[12,250,4,[420,480],[420,480],[450,450],16071],
+[12,300,4,[500,550],[500,550],[500,500],17238],
+[12,500,2,[840,900],[840,900],[900,900],32000],
+[14,300,2,[700,840],[700,840],null,null],
+[14,400,2,[950,1140],[950,1140],null,null],
+[14,500,2,[1200,1440],[1200,1440],null,null]];
+var CROPS=[
+{id:'alf',k:3,name:'Alfalfa haylage',ref:65,lo:50,hi:80,min:1.5},
+{id:'cs',k:3,name:'Corn silage',ref:65,lo:50,hi:80,min:1.5},
+{id:'ss',k:3,name:'Sorghum silage',ref:65,lo:50,hi:80,min:1.5},
+{id:'ear',k:4,name:'Earlage',ref:35,lo:25,hi:50,min:2},
+{id:'corn',k:5,name:'High-moisture shelled corn',ref:29,lo:20,hi:40,min:2},
+{id:'dry',name:'Dry grain (corn, soybeans, wheat)',grain:true}];
+var DIAS=[6,8,9,10,12,14];
+var GRAIN_FILL=0.76; // share of the round volume a grain bag holds; 0.8 bu per cubic foot
+function $(id){return document.getElementById(id)}
+function num(n){return Math.round(n).toLocaleString('en-US')}
+function rng(r){return r?(r[0]===r[1]?num(r[0]):num(r[0])+'–'+num(r[1])):'–'}
+function fr(lo,hi,dec){var f=function(x){return dec?x.toFixed(dec):num(x)},a=f(lo),b=f(hi);return a===b?a:a+'–'+b}
+function opts(el,list){el.innerHTML=list.map(function(o){return '<option value="'+o[0]+'">'+o[1]+'</option>'}).join('')}
+function val(id){var v=parseFloat($(id).value);return isFinite(v)&&v>0?v:0}
+function crop(id){return CROPS.filter(function(c){return c.id===id})[0]}
+function row(d,l){return ROWS.filter(function(x){return x[0]===d&&x[1]===l})[0]}
+function fillLen(r){return r[1]-2*r[0]} // feed length: bag length less the two tied-off ends
+function cap(r,c,m){
+  if(c.grain){if(r[0]<8||r[0]>12)return null;var b=Math.round(0.8*Math.PI/4*r[0]*r[0]*fillLen(r)*GRAIN_FILL/50)*50;return {lo:b,hi:b,unit:'bushels'}}
+  var base=r[c.k];if(!base)return null;var f=(100-c.ref)/(100-m);return {lo:base[0]*f,hi:base[1]*f,unit:'tons'}}
+function refTxt(c){return c.id==='corn'?'28–30':c.ref}
+function resetM(p){var c=crop($(p+'-crop').value);$(p+'-mwrap').style.display=c.grain?'none':'';if(!c.grain){$(p+'-m').value=c.ref;$(p+'-mnote').textContent='Chart is based on '+refTxt(c)+'%.'}}
+function getM(p){var c=crop($(p+'-crop').value);if(c.grain)return 0;var v=parseFloat($(p+'-m').value);return isFinite(v)&&v>=c.lo&&v<=c.hi?v:null}
+function badM(c){return '<div class="alert">Enter a moisture between '+c.lo+'% and '+c.hi+'% for this crop.</div>'}
+function setupCrop(p,grain,cb){opts($(p+'-crop'),CROPS.filter(function(c){return grain||!c.grain}).map(function(c){return [c.id,c.name]}));$(p+'-crop').onchange=function(){resetM(p);cb()};$(p+'-m').oninput=cb;resetM(p)}
+function setupSize(p,cb){opts($(p+'-dia'),DIAS.map(function(d){return [d,d+' ft']}));$(p+'-dia').value=10;
+  var f=function(){var d=+$(p+'-dia').value;opts($(p+'-len'),ROWS.filter(function(r){return r[0]===d}).map(function(r){return [r[1],r[1]+' ft']}));cb()};
+  $(p+'-dia').onchange=f;$(p+'-len').onchange=cb;return f}
+function stat(k,v,u){return '<div class="stat"><div class="k">'+k+'</div><div class="v">'+v+'</div><div class="u">'+u+'</div></div>'}
+
+// ---------- Capacity
+function drawTable(sel){
+  var t='<tr><th>Bag size</th><th>Bags / pallet</th><th>Alfalfa, corn silage,<br>sorghum silage 65% M<br>tons</th><th>Earlage 35% M<br>tons</th><th>Shelled corn 28–30% M<br>tons</th><th>56 lb<br>bushels</th></tr>';
+  ROWS.forEach(function(x){t+='<tr'+(x===sel?' class="best"':'')+'><td>'+x[0]+'×'+x[1]+"'</td><td>"+x[2]+'</td><td>'+rng(x[3])+'</td><td>'+rng(x[4])+'</td><td>'+rng(x[5])+'</td><td>'+(x[6]?num(x[6]):'–')+'</td></tr>'});
+  $('c-table').innerHTML=t}
+function drawCap(){
+  var r=row(+$('c-dia').value,+$('c-len').value);if(!r)return;
+  var c=crop($('c-crop').value),m=getM('c'),out=$('c-out');drawTable(r);
+  $('c-title').textContent=r[0]+' ft × '+r[1]+' ft bag, '+c.name.toLowerCase()+(c.grain?'':' at '+(m===null?'?':m)+'% moisture');
+  $('c-note').textContent='';
+  if(m===null){out.innerHTML=badM(c);return}
+  var k=cap(r,c,m);
+  if(!k){out.innerHTML='<div class="alert">No figure for this crop in '+r[0]+' ft bags. Ask your Ag-Bag dealer.</div>';return}
+  var fl=fillLen(r),dec=k.unit==='tons'?2:0,h=stat('Full bag',fr(k.lo,k.hi),k.unit)+stat('Per foot of filled bag',fr(k.lo/fl,k.hi/fl,dec),k.unit+' per foot');
+  var F=val('c-fill'),note=[];
+  if(F){var G=Math.min(F,fl);h+=stat('In '+num(G)+' ft of filled bag',fr(k.lo*G/fl,k.hi*G/fl),k.unit);if(F>fl)note.push('A full '+r[0]+'×'+r[1]+"' bag has about "+fl+' ft of feed in it, so that length is used.')}
+  if(c.id==='corn'&&r[6])h+=stat('Chart bushels',num(r[6]),'56 lb bushels, full bag at 28–30%');
+  out.innerHTML=h;
+  if(c.grain)note.push('Dry grain is a volume estimate. Test weight and how full the bag is stretched change it.');
+  else if(m!==c.ref)note.push('Chart value at '+refTxt(c)+'% is '+rng(r[c.k])+' tons. Adjusted to '+m+'% assuming the same dry matter in the bag.');
+  note.push('Bags per pallet: '+r[2]+'.');
+  $('c-note').textContent=note.join(' ')}
+var capLen=setupSize('c',drawCap);setupCrop('c',true,drawCap);$('c-fill').oninput=drawCap;capLen();
+
+// ---------- Bags needed + pad
+var PLAN=[];
+opts($('n-dia'),[['0','Show all sizes']].concat(DIAS.map(function(d){return [d,d+' ft']})));
+function fillUnit(){var c=crop($('n-crop').value),keep=$('n-unit').value;
+  opts($('n-unit'),c.grain?[['b','bushels']]:c.id==='corn'?[['t','tons'],['b','bushels']]:[['t','tons']]);
+  if(keep==='b'&&c.id==='corn')$('n-unit').value='b';drawPlan()}
+function drawPlan(){
+  var c=crop($('n-crop').value),m=getM('n'),bu=$('n-unit').value==='b',d=+$('n-dia').value,out=$('n-out'),ac=$('n-mode').value==='ac';
+  var unit=bu?'bushels':'tons';
+  $('n-amtwrap').style.display=ac?'none':'';$('n-acwrap').style.display=ac?'':'none';$('n-ywrap').style.display=ac?'':'none';
+  $('n-amtlab').textContent='Amount to store, '+unit;$('n-ylab').textContent='Yield, '+unit+' per acre';
+  PLAN=[];
+  if(m===null){out.innerHTML=badM(c);drawPad();return}
+  var amt=ac?val('n-acres')*val('n-yield'):val('n-amt');
+  if(!amt){out.innerHTML='<p class="note">Enter '+(ac?'your acres and yield.':'the amount you need to store.')+'</p>';drawPad();return}
+  ROWS.forEach(function(r){if(d&&r[0]!==d)return;var k;
+    if(bu&&!c.grain){if(!r[6])return;k={lo:r[6],hi:r[6]}}else{k=cap(r,c,m);if(!k)return}
+    PLAN.push({r:r,lo:k.lo,hi:k.hi,nLo:Math.ceil(amt/k.hi-1e-9),nHi:Math.ceil(amt/k.lo-1e-9)})});
+  if(!PLAN.length){out.innerHTML='<div class="alert">No figure for this crop in '+d+' ft bags. Pick another diameter or ask your Ag-Bag dealer.</div>';drawPad();return}
+  var t='<tr><th>Bag size</th><th>Holds per bag<br>'+unit+'</th><th>Bags needed</th><th>Pallets<br>(bags per pallet)</th><th>Total bag length<br>ft</th></tr>';
+  PLAN.forEach(function(p){var r=p.r;
+    t+='<tr><td>'+r[0]+'×'+r[1]+"'</td><td>"+fr(p.lo,p.hi)+'</td><td><b>'+(p.nLo===p.nHi?p.nHi:p.nLo+'–'+p.nHi)+'</b></td><td>'+(p.nHi/r[2]).toFixed(1)+' ('+r[2]+')</td><td>'+num(p.nHi*r[1])+'</td></tr>'});
+  out.innerHTML='<h3 style="font-size:16px;margin-bottom:8px">To store '+num(amt)+' '+unit+(ac?' ('+num(val('n-acres'))+' acres × '+val('n-yield')+')':'')+':</h3><div class="scroll"><table>'+t+'</table></div>'+
+    '<p class="note" style="margin-bottom:0">Where a range is shown, plan on the higher bag count. A loose pack or drier crop puts less in each bag. Pallets and total length use the higher count.'+(c.grain?' Dry grain is a volume estimate.':'')+'</p>';
+  drawPad()}
+function drawPad(){
+  var keep=$('p-size').value;
+  $('pad-card').style.display=PLAN.length?'':'none';if(!PLAN.length)return;
+  opts($('p-size'),PLAN.map(function(p){return [p.r[0]+'x'+p.r[1],p.r[0]+'×'+p.r[1]+"'"]}));
+  if(PLAN.some(function(p){return p.r[0]+'x'+p.r[1]===keep}))$('p-size').value=keep;
+  var p=PLAN.filter(function(p){return p.r[0]+'x'+p.r[1]===$('p-size').value})[0]||PLAN[0];
+  $('p-bags').placeholder=p.nHi+' (from above)';
+  var n=Math.round(val('p-bags'))||p.nHi,gap=val('p-gap'),end=val('p-end'),w=n*p.r[0]+(n-1)*gap,l=p.r[1]+2*end;
+  $('p-out').innerHTML=stat('Pad width',num(w)+' ft',n+' bags side by side')+stat('Pad length',num(l)+' ft','bag plus both ends')+stat('Pad area',num(w*l)+' sq ft',(w*l/43560).toFixed(2)+' acres')}
+setupCrop('n',true,fillUnit);
+['n-unit','n-mode','n-dia'].forEach(function(id){$(id).onchange=drawPlan});
+['n-amt','n-acres','n-yield'].forEach(function(id){$(id).oninput=drawPlan});
+$('p-size').onchange=drawPad;['p-bags','p-gap','p-end'].forEach(function(id){$(id).oninput=drawPad});
+fillUnit();
+
+// ---------- Feed-out
+function drawFeed(){
+  var r=row(+$('f-dia').value,+$('f-len').value);if(!r)return;
+  var c=crop($('f-crop').value),m=getM('f'),out=$('f-out'),msg=$('f-msg');msg.innerHTML='';
+  if(m===null){out.innerHTML=badM(c);return}
+  var k=cap(r,c,m);
+  if(!k){out.innerHTML='<div class="alert">No figure for this crop in '+r[0]+' ft bags.</div>';return}
+  var tpd=val('f-head')*val('f-lb')/2000;
+  if(!tpd){out.innerHTML='<p class="note">Enter head count and pounds fed per day.</p>';return}
+  var fl=fillLen(r),ftLo=tpd/(k.hi/fl),ftHi=tpd/(k.lo/fl),mid=(ftLo+ftHi)/2;
+  out.innerHTML=stat('Fed per day',tpd.toFixed(1),'tons as fed')+stat('Bag used per day',fr(ftLo,ftHi,1),'feet')+stat('One bag lasts',fr(k.lo/tpd,k.hi/tpd),'days');
+  if(mid>=c.min){msg.innerHTML='<div class="ok">Good. You are at or above the '+c.min+' ft per day guideline for this feed, which keeps the face fresh.</div>';return}
+  var alt=[];DIAS.forEach(function(d){if(d>=r[0])return;var x=ROWS.filter(function(q){return q[0]===d})[0],kk=cap(x,c,m);if(!kk)return;
+    var per=(kk.lo+kk.hi)/2/fillLen(x);alt.push(d+' ft bag: '+(tpd/per).toFixed(1)+' ft per day')});
+  msg.innerHTML='<div class="alert">Below the '+c.min+' ft per day guideline for this feed (University of Wisconsin Extension). Slow feed-out lets the face heat and spoil.'+(alt.length?' A smaller bag moves faster:<br>'+alt.reverse().join('<br>'):'')+'</div>'}
+var feedLen=setupSize('f',drawFeed);setupCrop('f',false,drawFeed);['f-head','f-lb'].forEach(function(id){$(id).oninput=drawFeed});feedLen();
+
+// ---------- Tunnel
+function drawTunnel(){
+  var a=val('t-af')+val('t-ai')/12,b=val('t-bf')+val('t-bi')/12,out=$('t-out');
+  if(!a||!b){out.innerHTML='<p class="note">Enter both measurements to see your bag size.</p>';return}
+  var div=+$('t-ref').value,p=a+b,eq=p/div;
+  var line='<p class="note" style="margin:0">Distance around tunnel: '+p.toFixed(1)+' ft. Divided by '+div+', that is '+eq.toFixed(1)+' ft.</p>';
+  if(a<=b){out.innerHTML=line+'<div class="alert" style="margin-top:8px">A (over the top) should be longer than B (across the bottom). Please check your measurements.</div>';return}
+  var fit=null;DIAS.forEach(function(s){if(Math.abs(s-eq)<=0.4)fit=s});
+  if(fit===null){
+    var below=DIAS.filter(function(s){return s<eq}).pop(),above=DIAS.filter(function(s){return s>eq})[0];
+    out.innerHTML=line+'<div class="alert" style="margin-top:8px">'+(below&&above?'That falls between the '+below+' ft and '+above+' ft bag sizes.':'That is outside the standard 6 ft to 14 ft bag sizes.')+' Recheck your measurements, then contact your Ag-Bag dealer with the tunnel dimensions and machine model so they can confirm the right bag.</div>';return}
+  var lens=ROWS.filter(function(r){return r[0]===fit}).map(function(r){return r[1]+' ft'}).join(', ');
+  out.innerHTML=line+'<p class="result">Your machine takes a '+fit+' ft bag.</p><p style="margin:0">Genuine Ag-Bag '+fit+' ft bags come in '+lens+' lengths. <a href="#capacity" id="t-go">See what each one holds</a>.</p>';
+  $('t-go').onclick=function(){$('c-dia').value=fit;capLen()};
+}
+['t-af','t-ai','t-bf','t-bi'].forEach(function(id){$(id).oninput=drawTunnel});$('t-ref').onchange=drawTunnel;drawTunnel();
+
+// ---------- Tabs
+var TABS=['capacity','plan','feed','tunnel'];
+function show(name){if(TABS.indexOf(name)<0)name='capacity';
+  TABS.forEach(function(t){$('p-'+t).classList.toggle('on',t===name)});
+  [].forEach.call(document.querySelectorAll('.tabs button'),function(b){b.setAttribute('aria-selected',b.dataset.tab===name)})}
+[].forEach.call(document.querySelectorAll('.tabs button'),function(b){b.onclick=function(){location.hash=b.dataset.tab;show(b.dataset.tab)}});
+window.addEventListener('hashchange',function(){show(location.hash.slice(1))});
+show(location.hash.slice(1));
+</script>
+</body>
+</html>
